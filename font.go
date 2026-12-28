@@ -163,7 +163,7 @@ func letterFromRune(r rune) []byte {
 			idx = i
 		}
 	}
-	if idx == -1 {
+	if idx == -1 || (idx+1)*nPixelsHeight > len(fontLut) {
 		return nil
 	}
 

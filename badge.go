@@ -3,7 +3,6 @@ package main
 import (
 	"bytes"
 	"fmt"
-	"github.com/sstallion/go-hid"
 )
 
 type badgeEffect uint8
@@ -61,32 +60,16 @@ func boolToUint8(b bool) uint8 {
 	return 0
 }
 
-func (b *Badge) send(device *hid.Device) {
-	buf := new(bytes.Buffer)
-
-	header := b.generateHeader()
-	err := header.toBytes(buf)
-	if err != nil {
-		fmt.Println(err)
-		return
+func (b *Badge) packet() ([]byte, error) {
+	var buf bytes.Buffer
+	if err := b.generateHeader().toBytes(&buf); err != nil {
+		return nil, err
 	}
-
-	for _, message := range b.Messages {
-		buf.Write(message.Canvas.Data[:])
+	for _, m := range b.Messages {
+		buf.Write(m.Canvas.Data)
 	}
-
-	padding := buf.Len() % 64
-	buf.Grow(padding)
-
 	if buf.Len() > 8192 {
-		fmt.Println("too many bytes")
-		return
+		return nil, fmt.Errorf("badge capacity exceeded (8192 bytes)")
 	}
-
-	fmt.Printf("%v\n", buf.Bytes())
-	_, err = device.Write(buf.Bytes())
-	if err != nil {
-		fmt.Printf("a: %s\n", err)
-		return
-	}
+	return buf.Bytes(), nil
 }

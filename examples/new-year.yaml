@@ -1,0 +1,8 @@
+name: new-year
+brightness: 0
+messages:
+  - {slot: 1, text: "Happy New Year!", speed: 8, effect: left}
+  - {slot: 2, text: "2025", blink: true, speed: 3, effect: freeze}
+  - {slot: 3, animation: rocket}
+  - {slot: 4, animation: explosion}
+  - {slot: 5, text: "2025", speed: 1, effect: snow}

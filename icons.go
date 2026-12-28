@@ -28,15 +28,16 @@ var triangle = []byte{
 }
 
 func wholeRocket() badgeMessage {
+	rng := rand.New(rand.NewSource(1))
 	buf := new(bytes.Buffer)
 	buf.Grow(nPixelsHeight * 10)
 
 	behind := make([]byte, nPixelsHeight*5)
-	rand.Read(behind)
+	rng.Read(behind)
 	buf.Write(behind)
 
 	triangleRand := make([]byte, len(triangle))
-	rand.Read(triangleRand)
+	rng.Read(triangleRand)
 
 	for i := range triangle {
 		triangleRand[i] &= triangle[i]
@@ -56,6 +57,7 @@ func wholeRocket() badgeMessage {
 }
 
 func explosion() badgeMessage {
+	rng := rand.New(rand.NewSource(2))
 	buf := new(bytes.Buffer)
 
 	nFrames := 10
@@ -63,7 +65,7 @@ func explosion() badgeMessage {
 
 	for i := 0; i < nFrames; i++ {
 		frame := make([]byte, nPixelsHeight*6)
-		rand.Read(frame)
+		rng.Read(frame)
 		buf.Write(frame)
 	}
 
